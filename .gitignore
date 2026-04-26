@@ -1,0 +1,16 @@
+# Expo
+expo-env.d.ts
+.expo
+
+# Dependencies
+node_modules
+
+# Python env
+venv
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db

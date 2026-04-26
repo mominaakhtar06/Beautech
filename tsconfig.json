@@ -1,0 +1,36 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.ts",
+    "expo-env.d.ts",
+    "src/app/(tabs)/home.jsx",
+    "src/app/booknow.tsx",
+    "src/app/stylist/dashboard.tsx",
+    "src/app/forgetpassword.tsx",
+    "src/app/staffregistration.tsx",
+    "src/app/registration.tsx",
+    "src/app/registeras.tsx",
+    "src/app/nailart.tsx",
+    "src/app/makeup.tsx",
+    "src/app/login.tsx",
+    "src/app/intro.tsx",
+    "src/app/index.tsx",
+    "src/app/hairstyling.jsx",
+    "src/app/facial.tsx",
+    "src/app/_layout.tsx",
+    "src/app/(tabs)/try on.tsx",
+    "src/app/(tabs)/history.tsx",
+    "src/app/(tabs)/_layout.jsx",
+    "src/app/admin/dashboard.tsx",
+    "src/app/stylist/AddSlot.tsx",
+    "src/app/(tabs)/profile.tsx"
+  ]
+}

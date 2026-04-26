@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "760263935618",
+    "project_id": "beautech-e4c31",
+    "storage_bucket": "beautech-e4c31.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:760263935618:android:aec31b229a77ab65abd69b",
+        "android_client_info": {
+          "package_name": "com.anonymous.Beautech"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDvgraAGWUNfuoizCjlykcWB8HAPy9yRSg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
