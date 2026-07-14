@@ -435,7 +435,7 @@ export default function BookNowScreen() {
   const fetchPaymentIntent = async () => {
     try {
       const response = await fetch(
-        "http://192.168.20.82:3000/create-payment-intent",
+        "http://192.168.126.82:3000/create-payment-intent",
         {
           method: "POST",
           headers: {
@@ -977,6 +977,11 @@ export default function BookNowScreen() {
                       <Text style={styles.bookBtnText}>
                         {selectedSlot
                           ? "Pay & Book Now"
+                          : "Select a Slot First"}
+                      </Text>
+                      <Text style={styles.bookBtnText}>
+                        {selectedSlot
+                          ? "Cash on Payment"
                           : "Select a Slot First"}
                       </Text>
                       {selectedSlot && (

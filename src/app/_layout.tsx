@@ -27,6 +27,7 @@ const RootLayout = () => {
         <Stack.Screen name="stylist/profile" options={{ headerShown: false }} />
         <Stack.Screen name="booknow" options={{ headerShown: false }} />
         <Stack.Screen name="forgetpassword" options={{ headerShown: false }} />
+        <Stack.Screen name="chatScreen" options={{ headerShown: false }} />
         <Stack.Screen name="services" options={{ headerShown: false }} />
         <Stack.Screen
           name="stylist/dashboard"

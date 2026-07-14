@@ -130,341 +130,356 @@ export default function HomePage() {
   };
 
   return (
-    <ScrollView style={styles.container}>
-      {/* Hero Banner */}
-      <ImageBackground
-        source={require("../../assets/images/banner.png")}
-        style={styles.hero}
-        resizeMode="cover"
-      >
-        <View style={styles.heroOverlay} />
-        <Text style={styles.heroTitle}>Experience Premium Beauty Services</Text>
-        <Text style={styles.heroSubtitle}>
-          Book Your Appointment with Expert Stylists Today!
-        </Text>
-        {/* Hero Button with Gradient */}
-        <TouchableOpacity
-          style={styles.heroButtonWrapper}
-          onPress={() => router.push("/booknow")}
-          activeOpacity={0.8}
+    <>
+      <ScrollView style={styles.container}>
+        {/* Hero Banner */}
+        <ImageBackground
+          source={require("../../assets/images/banner.png")}
+          style={styles.hero}
+          resizeMode="cover"
         >
-          <LinearGradient
-            colors={["#8b5a2b", "#6A3C17", "#4b2608"]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 0 }}
-            style={styles.heroButton}
+          <View style={styles.heroOverlay} />
+          <Text style={styles.heroTitle}>
+            Experience Premium Beauty Services
+          </Text>
+          <Text style={styles.heroSubtitle}>
+            Book Your Appointment with Expert Stylists Today!
+          </Text>
+          {/* Hero Button with Gradient */}
+          <TouchableOpacity
+            style={styles.heroButtonWrapper}
+            onPress={() => router.push("/booknow")}
+            activeOpacity={0.8}
           >
-            <Text style={styles.heroButtonText}>Book Now</Text>
-          </LinearGradient>
-        </TouchableOpacity>
-      </ImageBackground>
+            <LinearGradient
+              colors={["#8b5a2b", "#6A3C17", "#4b2608"]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 0 }}
+              style={styles.heroButton}
+            >
+              <Text style={styles.heroButtonText}>Book Now</Text>
+            </LinearGradient>
+          </TouchableOpacity>
+        </ImageBackground>
 
-      {/* Our Services */}
-      <Animated.Text
-        style={[styles.sectionTitle, { opacity: fadeAnim1 }]}
-        onLayout={() => startFadeIn(fadeAnim1)}
-      >
-        Our Services
-      </Animated.Text>
+        {/* Our Services */}
+        <Animated.Text
+          style={[styles.sectionTitle, { opacity: fadeAnim1 }]}
+          onLayout={() => startFadeIn(fadeAnim1)}
+        >
+          Our Services
+        </Animated.Text>
 
-      <View style={{ position: "relative" }}>
+        <View style={{ position: "relative" }}>
+          <ScrollView
+            ref={servicesScrollRef}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.servicesScroll}
+            onScroll={handleScroll}
+            scrollEventThrottle={16}
+          >
+            {/* Cards with shadows */}
+            <TouchableOpacity
+              style={styles.serviceCard}
+              onPress={() =>
+                router.push(`../services?service=hair&title=Hair Cuts`)
+              }
+            >
+              <Image
+                source={require("../../assets/images/layer cut.jpg")}
+                style={styles.serviceImage}
+              />
+              <Text style={styles.serviceTitle}>Hair Cuts</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.serviceCard}
+              onPress={() =>
+                router.push(`../services?service=makeup&title=Makeup`)
+              }
+            >
+              <Image
+                source={require("../../assets/images/makeup.png")}
+                style={styles.serviceImage}
+              />
+              <Text style={styles.serviceTitle}>Makeup</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.serviceCard}
+              onPress={() =>
+                router.push(`../services?service=nail&title=Nail Art`)
+              }
+            >
+              <Image
+                source={require("../../assets/images/nailart.png")}
+                style={styles.serviceImage}
+              />
+              <Text style={styles.serviceTitle}>Nail Art</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.serviceCard}
+              onPress={() =>
+                router.push(
+                  `../services?service=hairstyling&title=Hair Styling`,
+                )
+              }
+            >
+              <Image
+                source={require("../../assets/images/hairstyling.png")}
+                style={styles.serviceImage}
+              />
+              <Text style={styles.serviceTitle}>Hair Styling</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.serviceCard}
+              onPress={() =>
+                router.push(`../services?service=facial&title=Facial`)
+              }
+            >
+              <Image
+                source={require("../../assets/images/facial.png")}
+                style={styles.serviceImage}
+              />
+              <Text style={styles.serviceTitle}>Facial</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={styles.serviceCard}
+              onPress={() =>
+                router.push(`../services?service=mehndi&title=Mehndi`)
+              }
+            >
+              <Image
+                source={require("../../assets/images/mehndi.jpg")}
+                style={styles.serviceImage}
+              />
+              <Text style={styles.serviceTitle}>Mehndi</Text>
+            </TouchableOpacity>
+          </ScrollView>
+
+          {/* Scroll Arrows */}
+          {canScrollLeft && (
+            <TouchableOpacity
+              onPress={scrollLeft}
+              style={[styles.arrowButton, { left: 5 }]}
+            >
+              <Ionicons name="chevron-back" size={24} color="#6A3C17" />
+            </TouchableOpacity>
+          )}
+
+          {canScrollRight && (
+            <TouchableOpacity
+              onPress={scrollRight}
+              style={[styles.arrowButton, { right: 5 }]}
+            >
+              <Ionicons name="chevron-forward" size={24} color="#6A3C17" />
+            </TouchableOpacity>
+          )}
+        </View>
+
+        {/* Special Offers */}
+        <Animated.Text
+          style={[styles.sectionTitle, { opacity: fadeAnim2 }]}
+          onLayout={() => startFadeIn(fadeAnim2)}
+        >
+          Special Offers and Discounts
+        </Animated.Text>
+
+        <View style={{ position: "relative" }}>
+          <ScrollView
+            ref={offersScrollRef}
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.servicesScroll}
+            onScroll={handleOfferScroll}
+            scrollEventThrottle={16}
+          >
+            <View style={styles.offerCard}>
+              <Image
+                source={require("../../assets/images/haircut.jpg")}
+                style={styles.offerImage}
+              />
+              <Text style={styles.offerTitle}>20% Off on Hair Cuts</Text>
+              <Text style={styles.offerDescription}>
+                Get a stylish new look with our expert haircuts.
+              </Text>
+            </View>
+
+            <View style={styles.offerCard}>
+              <Image
+                source={require("../../assets/images/bridal makeup.jpg")}
+                style={styles.offerImage}
+              />
+              <Text style={styles.offerTitle}>15% Off Bridal Makeup</Text>
+              <Text style={styles.offerDescription}>
+                Enjoy a special discount for your big day.
+              </Text>
+            </View>
+
+            <View style={styles.offerCard}>
+              <Image
+                source={require("../../assets/images/nailart.png")}
+                style={styles.offerImage}
+              />
+              <Text style={styles.offerTitle}>Complimentary Nail Art</Text>
+              <Text style={styles.offerDescription}>
+                Book a facial & get a nail art free.
+              </Text>
+            </View>
+
+            <View style={styles.offerCard}>
+              <Image
+                source={require("../../assets/images/mehndi.jpg")}
+                style={styles.offerImage}
+              />
+              <Text style={styles.offerTitle}>Mehndi Package Discount</Text>
+              <Text style={styles.offerDescription}>
+                Seasonal discount on mehndi packages.
+              </Text>
+            </View>
+          </ScrollView>
+
+          {offerCanLeft && (
+            <TouchableOpacity
+              onPress={offerLeft}
+              style={[styles.arrowButton, { left: 5 }]}
+            >
+              <Ionicons name="chevron-back" size={24} color="#6A3C17" />
+            </TouchableOpacity>
+          )}
+
+          {offerCanRight && (
+            <TouchableOpacity
+              onPress={offerRight}
+              style={[styles.arrowButton, { right: 5 }]}
+            >
+              <Ionicons name="chevron-forward" size={24} color="#6A3C17" />
+            </TouchableOpacity>
+          )}
+        </View>
+
+        {/* Why Choose Us */}
+        <Animated.Text
+          style={[styles.sectionTitle, { opacity: fadeAnim3 }]}
+          onLayout={() => startFadeIn(fadeAnim3)}
+        >
+          Why Choose Us?
+        </Animated.Text>
+
+        <View style={styles.whyChooseUsContainer}>
+          <View style={styles.whyChooseUsPoints}>
+            <View style={styles.pointItem}>
+              <Ionicons name="checkmark-circle" size={24} color="#6A3C17" />
+              <Text style={styles.pointText}>
+                Experienced & Professional Stylists
+              </Text>
+            </View>
+            <View style={styles.pointItem}>
+              <Ionicons name="checkmark-circle" size={24} color="#6A3C17" />
+              <Text style={styles.pointText}>
+                Affordable Prices & Great Discounts
+              </Text>
+            </View>
+            <View style={styles.pointItem}>
+              <Ionicons name="checkmark-circle" size={24} color="#6A3C17" />
+              <Text style={styles.pointText}>
+                High Quality Products & Services
+              </Text>
+            </View>
+            <View style={styles.pointItem}>
+              <Ionicons name="checkmark-circle" size={24} color="#6A3C17" />
+              <Text style={styles.pointText}>Friendly & Clean Environment</Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Testimonials */}
+        <Animated.Text
+          style={[styles.sectionTitle, { opacity: fadeAnim4 }]}
+          onLayout={() => startFadeIn(fadeAnim4)}
+        >
+          What Our Customers Say
+        </Animated.Text>
+
         <ScrollView
-          ref={servicesScrollRef}
           horizontal
           showsHorizontalScrollIndicator={false}
-          style={styles.servicesScroll}
-          onScroll={handleScroll}
-          scrollEventThrottle={16}
+          style={styles.testimonialsScroll}
         >
-          {/* Cards with shadows */}
-          <TouchableOpacity
-            style={styles.serviceCard}
-            onPress={() =>
-              router.push(`../services?service=hair&title=Hair Cuts`)
-            }
-          >
+          <View style={styles.testimonialCard}>
             <Image
-              source={require("../../assets/images/layer cut.jpg")}
-              style={styles.serviceImage}
+              source={require("../../assets/images/avatar1.png")}
+              style={styles.avatar}
             />
-            <Text style={styles.serviceTitle}>Hair Cuts</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.serviceCard}
-            onPress={() =>
-              router.push(`../services?service=makeup&title=Makeup`)
-            }
-          >
-            <Image
-              source={require("../../assets/images/makeup.png")}
-              style={styles.serviceImage}
-            />
-            <Text style={styles.serviceTitle}>Makeup</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.serviceCard}
-            onPress={() =>
-              router.push(`../services?service=nail&title=Nail Art`)
-            }
-          >
-            <Image
-              source={require("../../assets/images/nailart.png")}
-              style={styles.serviceImage}
-            />
-            <Text style={styles.serviceTitle}>Nail Art</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.serviceCard}
-            onPress={() =>
-              router.push(`../services?service=hairstyling&title=Hair Styling`)
-            }
-          >
-            <Image
-              source={require("../../assets/images/hairstyling.png")}
-              style={styles.serviceImage}
-            />
-            <Text style={styles.serviceTitle}>Hair Styling</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.serviceCard}
-            onPress={() =>
-              router.push(`../services?service=facial&title=Facial`)
-            }
-          >
-            <Image
-              source={require("../../assets/images/facial.png")}
-              style={styles.serviceImage}
-            />
-            <Text style={styles.serviceTitle}>Facial</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.serviceCard}
-            onPress={() =>
-              router.push(`../services?service=mehndi&title=Mehndi`)
-            }
-          >
-            <Image
-              source={require("../../assets/images/mehndi.jpg")}
-              style={styles.serviceImage}
-            />
-            <Text style={styles.serviceTitle}>Mehndi</Text>
-          </TouchableOpacity>
-        </ScrollView>
-
-        {/* Scroll Arrows */}
-        {canScrollLeft && (
-          <TouchableOpacity
-            onPress={scrollLeft}
-            style={[styles.arrowButton, { left: 5 }]}
-          >
-            <Ionicons name="chevron-back" size={24} color="#6A3C17" />
-          </TouchableOpacity>
-        )}
-
-        {canScrollRight && (
-          <TouchableOpacity
-            onPress={scrollRight}
-            style={[styles.arrowButton, { right: 5 }]}
-          >
-            <Ionicons name="chevron-forward" size={24} color="#6A3C17" />
-          </TouchableOpacity>
-        )}
-      </View>
-
-      {/* Special Offers */}
-      <Animated.Text
-        style={[styles.sectionTitle, { opacity: fadeAnim2 }]}
-        onLayout={() => startFadeIn(fadeAnim2)}
-      >
-        Special Offers and Discounts
-      </Animated.Text>
-
-      <View style={{ position: "relative" }}>
-        <ScrollView
-          ref={offersScrollRef}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={styles.servicesScroll}
-          onScroll={handleOfferScroll}
-          scrollEventThrottle={16}
-        >
-          <View style={styles.offerCard}>
-            <Image
-              source={require("../../assets/images/haircut.jpg")}
-              style={styles.offerImage}
-            />
-            <Text style={styles.offerTitle}>20% Off on Hair Cuts</Text>
-            <Text style={styles.offerDescription}>
-              Get a stylish new look with our expert haircuts.
+            <Text style={styles.testimonialName}>Sara</Text>
+            <Text style={styles.testimonialReview}>
+              "Amazing service! Highly recommend."
             </Text>
           </View>
 
-          <View style={styles.offerCard}>
+          <View style={styles.testimonialCard}>
             <Image
-              source={require("../../assets/images/bridal makeup.jpg")}
-              style={styles.offerImage}
+              source={require("../../assets/images/avatar2.png")}
+              style={styles.avatar}
             />
-            <Text style={styles.offerTitle}>15% Off Bridal Makeup</Text>
-            <Text style={styles.offerDescription}>
-              Enjoy a special discount for your big day.
+            <Text style={styles.testimonialName}>Fatima</Text>
+            <Text style={styles.testimonialReview}>
+              "Very professional and friendly staff."
             </Text>
           </View>
 
-          <View style={styles.offerCard}>
+          <View style={styles.testimonialCard}>
             <Image
-              source={require("../../assets/images/nailart.png")}
-              style={styles.offerImage}
+              source={require("../../assets/images/avatar2.png")}
+              style={styles.avatar}
             />
-            <Text style={styles.offerTitle}>Complimentary Nail Art</Text>
-            <Text style={styles.offerDescription}>
-              Book a facial & get a nail art free.
-            </Text>
-          </View>
-
-          <View style={styles.offerCard}>
-            <Image
-              source={require("../../assets/images/mehndi.jpg")}
-              style={styles.offerImage}
-            />
-            <Text style={styles.offerTitle}>Mehndi Package Discount</Text>
-            <Text style={styles.offerDescription}>
-              Seasonal discount on mehndi packages.
+            <Text style={styles.testimonialName}>Hina</Text>
+            <Text style={styles.testimonialReview}>
+              "Love the ambience and the results!"
             </Text>
           </View>
         </ScrollView>
 
-        {offerCanLeft && (
-          <TouchableOpacity
-            onPress={offerLeft}
-            style={[styles.arrowButton, { left: 5 }]}
-          >
-            <Ionicons name="chevron-back" size={24} color="#6A3C17" />
-          </TouchableOpacity>
-        )}
-
-        {offerCanRight && (
-          <TouchableOpacity
-            onPress={offerRight}
-            style={[styles.arrowButton, { right: 5 }]}
-          >
-            <Ionicons name="chevron-forward" size={24} color="#6A3C17" />
-          </TouchableOpacity>
-        )}
-      </View>
-
-      {/* Why Choose Us */}
-      <Animated.Text
-        style={[styles.sectionTitle, { opacity: fadeAnim3 }]}
-        onLayout={() => startFadeIn(fadeAnim3)}
-      >
-        Why Choose Us?
-      </Animated.Text>
-
-      <View style={styles.whyChooseUsContainer}>
-        <View style={styles.whyChooseUsPoints}>
-          <View style={styles.pointItem}>
-            <Ionicons name="checkmark-circle" size={24} color="#6A3C17" />
-            <Text style={styles.pointText}>
-              Experienced & Professional Stylists
-            </Text>
+        {/* Footer */}
+        <View style={styles.footer}>
+          <Text style={styles.footerText}>Follow us on</Text>
+          <View style={styles.socialIcons}>
+            <Ionicons
+              name="logo-instagram"
+              size={28}
+              color="#6A3C17"
+              style={styles.socialIcon}
+            />
+            <Ionicons
+              name="logo-facebook"
+              size={28}
+              color="#6A3C17"
+              style={styles.socialIcon}
+            />
+            <MaterialCommunityIcons
+              name="twitter"
+              size={28}
+              color="#6A3C17"
+              style={styles.socialIcon}
+            />
           </View>
-          <View style={styles.pointItem}>
-            <Ionicons name="checkmark-circle" size={24} color="#6A3C17" />
-            <Text style={styles.pointText}>
-              Affordable Prices & Great Discounts
-            </Text>
-          </View>
-          <View style={styles.pointItem}>
-            <Ionicons name="checkmark-circle" size={24} color="#6A3C17" />
-            <Text style={styles.pointText}>
-              High Quality Products & Services
-            </Text>
-          </View>
-          <View style={styles.pointItem}>
-            <Ionicons name="checkmark-circle" size={24} color="#6A3C17" />
-            <Text style={styles.pointText}>Friendly & Clean Environment</Text>
-          </View>
-        </View>
-      </View>
-
-      {/* Testimonials */}
-      <Animated.Text
-        style={[styles.sectionTitle, { opacity: fadeAnim4 }]}
-        onLayout={() => startFadeIn(fadeAnim4)}
-      >
-        What Our Customers Say
-      </Animated.Text>
-
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.testimonialsScroll}
-      >
-        <View style={styles.testimonialCard}>
-          <Image
-            source={require("../../assets/images/avatar1.png")}
-            style={styles.avatar}
-          />
-          <Text style={styles.testimonialName}>Sara</Text>
-          <Text style={styles.testimonialReview}>
-            "Amazing service! Highly recommend."
-          </Text>
-        </View>
-
-        <View style={styles.testimonialCard}>
-          <Image
-            source={require("../../assets/images/avatar2.png")}
-            style={styles.avatar}
-          />
-          <Text style={styles.testimonialName}>Fatima</Text>
-          <Text style={styles.testimonialReview}>
-            "Very professional and friendly staff."
-          </Text>
-        </View>
-
-        <View style={styles.testimonialCard}>
-          <Image
-            source={require("../../assets/images/avatar2.png")}
-            style={styles.avatar}
-          />
-          <Text style={styles.testimonialName}>Hina</Text>
-          <Text style={styles.testimonialReview}>
-            "Love the ambience and the results!"
-          </Text>
+          <Text style={styles.footerContact}>Contact: +92 300 1234567</Text>
+          <Text style={styles.footerContact}>Email: info@beautech.com</Text>
         </View>
       </ScrollView>
 
-      {/* Footer */}
-      <View style={styles.footer}>
-        <Text style={styles.footerText}>Follow us on</Text>
-        <View style={styles.socialIcons}>
-          <Ionicons
-            name="logo-instagram"
-            size={28}
-            color="#6A3C17"
-            style={styles.socialIcon}
-          />
-          <Ionicons
-            name="logo-facebook"
-            size={28}
-            color="#6A3C17"
-            style={styles.socialIcon}
-          />
-          <MaterialCommunityIcons
-            name="twitter"
-            size={28}
-            color="#6A3C17"
-            style={styles.socialIcon}
-          />
-        </View>
-        <Text style={styles.footerContact}>Contact: +92 300 1234567</Text>
-        <Text style={styles.footerContact}>Email: info@beautech.com</Text>
-      </View>
-    </ScrollView>
+      {/* AI Chat Button - Fixed at Bottom Right */}
+      <TouchableOpacity
+        style={styles.chatButton}
+        onPress={() => router.push("/chatScreen")}
+        activeOpacity={0.8}
+      >
+        <Ionicons name="chatbubble-ellipses" size={28} color="#fff" />
+      </TouchableOpacity>
+    </>
   );
 }
 
@@ -671,5 +686,23 @@ const styles = StyleSheet.create({
     shadowRadius: 5,
     shadowOffset: { width: 0, height: 1 },
     zIndex: 20,
+  },
+  // AI Chat Button Style
+  chatButton: {
+    position: "absolute",
+    bottom: 25,
+    right: 20,
+    backgroundColor: "#6A3C17",
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    justifyContent: "center",
+    alignItems: "center",
+    elevation: 8,
+    shadowColor: "#000",
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    shadowOffset: { width: 0, height: 2 },
+    zIndex: 999,
   },
 });

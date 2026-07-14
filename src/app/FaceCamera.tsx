@@ -134,7 +134,7 @@ export default function FaceCameraScreen() {
     } as any);
 
     try {
-      const response = await fetch("http://192.168.20.82:8000/validate-face", {
+      const response = await fetch("http://192.168.126.82:8000/validate-face", {
         method: "POST",
         body: formData,
       });

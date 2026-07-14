@@ -711,7 +711,7 @@ export default function TryOnScreen() {
     try {
       updateProgress(5);
 
-      const response = await fetch("http://192.168.20.82:8000/validate-face", {
+      const response = await fetch("http://192.168.126.82:8081/validate-face", {
         method: "POST",
         body: formData,
       });
@@ -831,7 +831,7 @@ export default function TryOnScreen() {
     try {
       updateProgress(15);
 
-      const uploadResponse = await fetch("http://192.168.20.82:8000/upload", {
+      const uploadResponse = await fetch("http://192.168.126.82:8081/upload", {
         method: "POST",
         body: formData,
       });
@@ -853,7 +853,7 @@ export default function TryOnScreen() {
       updateProgress(60);
 
       const response = await fetch(
-        `http://192.168.20.82:8000/apply-makeup?source=${uploadData.source}&reference=${uploadData.reference}`,
+        `http://192.168.126.82:8081/apply-makeup?source=${uploadData.source}&reference=${uploadData.reference}`,
         { method: "POST" },
       );
 
